@@ -1,0 +1,26 @@
+//alarm program
+//imm(12) rs1(5) 000 rd(5) 0010011 addi
+//1 imm(11) rs1(5) 001 rd(5) 0010011 subi
+//imm[11:0] rs1 011 rd 0000011 LD
+//imm[11:5] rs2 rs1 011 imm[4:0] 0100011 SD
+//imm[12|10:5] rs2 rs1 001 imm[4:1|11] 1100011 BNE
+//imm[20|10:1|11|19:12] rd 1101111 JAL
+//00000000 nop
+//x0/zero x1/ra x2/sp x10-x12/a0-a2
+// ------start------
+00100513 //00: mv a0,1    addi a0,x0,1 [switch addr]
+00100593 //01: mv a1,1    addi a1,x0,2 [led addr]
+00053603 //02: ld a2,a0,0     [load switch]
+00C5B023 //03: sd a1,a2,0     [show led]
+00000000 //04: nop
+00000000 //05: nop
+00000000 //06: nop
+00C5B023 //07: sd a1,a2,0     [show led]
+80161613 //08: subi a2,1	  [count down]
+FE0614E3 //09: jnz .L3     bne a2,x0,-2*4    111111111_1000
+00C5B023 //10: sd a1,a2,0     [show led]
+0EE00613 //11: mv a2,ee    addi a2,x0,ee [switch addr]
+0005B023 //12: sd a1,x0,0     [show led]
+FF5FF06F //13: jal .L10	jal x0,-3*4 111111111_0100
+
+
